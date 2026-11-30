@@ -27,7 +27,7 @@ export default function RootLayout({ children }) {
             <main className="min-h-screen">{children}</main>
             <Toaster richColors />
 
-            <footer className="py-12">
+            <footer className="border-t py-8">
               <div className="container mx-auto px-4 text-center text-gray-500">
                 <p className="mt-2 text-sm">
                   © {new Date().getFullYear()} JobSathi. All rights reserved.
