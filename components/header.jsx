@@ -4,7 +4,6 @@ import {
   PenBox,
   LayoutDashboard,
   FileText,
-  GraduationCap,
   ChevronDown,
   StarsIcon,
 } from "lucide-react";
@@ -40,7 +39,7 @@ export default async function Header() {
                 className="hidden md:inline-flex items-center gap-2 border-gray-300 text-gray-800 hover:border-blue-500 hover:text-blue-600 transition-colors duration-200"
               >
                 <LayoutDashboard className="h-4 w-4" />
-                Career Scope
+                Dashboard
               </Button>
               <Button
                 variant="ghost"
@@ -75,12 +74,6 @@ export default async function Header() {
                     <Link href="/ai-cover-letter" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
                       <PenBox className="h-4 w-4" />
                       Cover Letter
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link href="/interview" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
-                      <GraduationCap className="h-4 w-4" />
-                      Interview IQ
                     </Link>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
