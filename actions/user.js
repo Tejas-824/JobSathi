@@ -14,24 +14,6 @@ export async function updateUser(data) {
     });
     if (!user) throw new Error("User not found");
 
-    // Placeholder row, because User.industry points to IndustryInsight in the schema.
-    // We remove this table later with a proper migration.
-    await db.industryInsight.upsert({
-      where: { industry: data.industry },
-      update: {},
-      create: {
-        industry: data.industry,
-        salaryRanges: [],
-        growthRate: 0,
-        demandLevel: "Medium",
-        topSkills: [],
-        marketOutlook: "Neutral",
-        keyTrends: [],
-        recommendedSkills: [],
-        nextUpdate: new Date(),
-      },
-    });
-
     const updatedUser = await db.user.update({
       where: { id: user.id },
       data: {
