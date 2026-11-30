@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# JobSathi
 
-## Getting Started
+Your free job search companion for freshers. Check job messages for scams, understand offer letters, fix your resume and track your applications, all in one place.
 
-First, run the development server:
+## For Users
+
+### What can you do?
+
+| Tool | What it does |
+|------|--------------|
+| **Job Scam Checker** | Paste a WhatsApp, Telegram or email job message and see the red flags. |
+| **Offer Letter Explainer** | Understand salary, notice period and bond in simple words. |
+| **GitHub Profile Reviewer** | See your GitHub like a recruiter does, with a score and tips. |
+| **Resume Builder** | Fill a form and download a clean PDF resume. |
+| **Cover Letter Writer** | Paste a job description and get a ready letter. |
+| **Application Tracker** | Keep track of Applied, Interview, Offer and Rejected jobs. |
+
+### How to use it
+1. Sign in for free.
+2. Tell us about your field, skills and experience.
+3. Pick a tool and get results right away.
+
+### Please remember
+- AI can make mistakes. Always double-check important things before you sign anything.
+- Never pay money to get a job.
+- Remove your phone number, Aadhaar, PAN and address before pasting any text.
+
+### Tech stack
+- **Framework:** Next.js (App Router), React
+- **Styling:** Tailwind CSS, shadcn/ui
+- **Auth:** Clerk
+- **Database:** PostgreSQL (Neon) with Prisma
+- **AI:** Google Gemini (free tier)
+- **Rate limiting:** Upstash Redis
+- **Validation:** Zod
+- **Tests and CI:** Vitest, GitHub Actions
+
+### Highlights
+- Server Actions with auth checks on every call.
+- Zod validation on every input, with length limits.
+- Per-user rate limiting to protect the free AI quota.
+- Prompt-injection protection: user text is wrapped and treated as data.
+- AI output is parsed and checked before it is shown.
+- GitHub reviewer uses fixed scoring rules (no AI), so results are consistent.
+- Users can only read or change their own data.
+
+### Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd my-app
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a `.env` file:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```env
+DATABASE_URL=
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-2.5-flash
+GITHUB_TOKEN=
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`GITHUB_TOKEN` and the two Upstash values are optional for local use.
 
-## Learn More
+Then:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx prisma db push
+npx prisma generate
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open http://localhost:3000
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Scripts
+- `npm run dev` starts the dev server
+- `npm run build` creates a production build
+- `npm test` runs tests
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Free services used
+Vercel, Neon, Clerk, Google AI Studio, Upstash and GitHub API. No paid plan is needed.
