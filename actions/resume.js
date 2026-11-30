@@ -2,7 +2,7 @@
 
 import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { getModel } from "@/lib/gemini";
 import { revalidatePath } from "next/cache";
 
 export async function saveResume(content) {
@@ -67,11 +67,6 @@ export async function improveWithAI({ current, type }) {
 
   if (!user) throw new Error("User not found");
 
-  if (!process.env.GEMINI_API_KEY) {
-    console.error("Missing GEMINI_API_KEY in environment");
-    throw new Error("Gemini API key not found in environment variables");
-  }
-
   const prompt = `
 As an expert resume writer, enhance the following ${type} description for a ${user.industry || "general"} professional. 
 Make it impactful, results-oriented, and aligned with industry standards. 
@@ -88,8 +83,7 @@ Format the improved description as a single paragraph, without any extra text or
 `;
 
   try {
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = getModel();
 
     const result = await model.generateContent(prompt);
     const improvedContent = result.response.text().trim();

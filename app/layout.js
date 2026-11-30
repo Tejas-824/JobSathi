@@ -9,24 +9,17 @@ import { dark } from "@clerk/themes";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "NextStep AI",
-  description: "",
+  title: "JobSathi - Your Job Search Companion",
+  description: "Check job offers, fix your resume and track applications. Free for freshers.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <ClerkProvider
-       appearance={{
-        baseTheme: dark,
-       }} >
+    <ClerkProvider appearance={{ baseTheme: dark }}>
       <html lang="en" suppressHydrationWarning>
-        <head>
-          <link rel="icon" href="/logo.png" sizes="any" />
-        </head>
         <body className={`${inter.className}`}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="dark"
             enableSystem
             disableTransitionOnChange
           >
@@ -34,14 +27,13 @@ export default function RootLayout({ children }) {
             <main className="min-h-screen">{children}</main>
             <Toaster richColors />
 
-           <footer className="bg-[#0a0a0a] py-12">
-  <div className="container mx-auto px-4 text-center text-gray-300">
-    <p className="mt-2 text-sm text-gray-500">
-      © {new Date().getFullYear()} NextStep AI. All rights reserved.
-    </p>
-  </div>
-</footer>
-
+            <footer className="py-12">
+              <div className="container mx-auto px-4 text-center text-gray-500">
+                <p className="mt-2 text-sm">
+                  © {new Date().getFullYear()} JobSathi. All rights reserved.
+                </p>
+              </div>
+            </footer>
           </ThemeProvider>
         </body>
       </html>

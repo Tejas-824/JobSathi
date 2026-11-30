@@ -4,6 +4,9 @@ import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
+/**
+ * Generate a new cover letter for the user
+ */
 export async function generateCoverLetter(data) {
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
@@ -12,11 +15,6 @@ export async function generateCoverLetter(data) {
     where: { clerkUserId: userId },
   });
   if (!user) throw new Error("User not found");
-
-  if (!process.env.GEMINI_API_KEY) {
-    console.error("Missing GEMINI_API_KEY in environment");
-    throw new Error("Gemini API key not found in environment variables");
-  }
 
   const prompt = `
 Write a professional cover letter for a ${data.jobTitle} position at ${data.companyName}.
@@ -42,87 +40,94 @@ Guidelines:
 Output the cover letter in clean markdown format, ready to copy and use.
 `;
 
+  let content;
   try {
-    // Initialize Gemini inside the function to avoid undefined env issues
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = getModel();
 
     const result = await model.generateContent(prompt);
-    const content = result.response.text().trim();
+    content = result.response.text().trim();
 
-    // Save cover letter in database
-    const coverLetter = await db.coverLetter.create({
-      data: {
-        content,
-        jobDescription: data.jobDescription,
-        companyName: data.companyName,
-        jobTitle: data.jobTitle,
-        status: "completed",
-        userId: user.id,
-      },
-    });
-
-    return coverLetter;
+    // Validate AI output
+    if (!content || content.length < 20) {
+      throw new Error("AI returned empty or invalid content");
+    }
   } catch (error) {
-    console.error("Error generating cover letter:", error.message || error);
-    throw new Error("Failed to generate cover letter");
+    console.error("AI generation failed:", error.message || error);
+    content = "Failed to generate cover letter at this time. Please try again.";
   }
+
+  // Save cover letter in DB (whether AI succeeded or fallback)
+  const coverLetter = await db.coverLetter.create({
+    data: {
+      content,
+      jobDescription: data.jobDescription,
+      companyName: data.companyName,
+      jobTitle: data.jobTitle,
+      status: content.startsWith("Failed") ? "failed" : "completed",
+      userId: user.id,
+    },
+  });
+
+  return coverLetter;
 }
 
 /**
  * Get all cover letters for the authenticated user
  */
 export async function getCoverLetters() {
-  const { userId } = await auth();
-  if (!userId) throw new Error("Unauthorized");
+  try {
+    const { userId } = await auth();
+    if (!userId) return [];
 
-  const user = await db.user.findUnique({
-    where: { clerkUserId: userId },
-  });
-  if (!user) throw new Error("User not found");
+    const user = await db.user.findUnique({ where: { clerkUserId: userId } });
+    if (!user) return [];
 
-  return await db.coverLetter.findMany({
-    where: { userId: user.id },
-    orderBy: { createdAt: "desc" },
-  });
+    return await db.coverLetter.findMany({
+      where: { userId: user.id },
+      orderBy: { createdAt: "desc" },
+    });
+  } catch (error) {
+    console.error("Error fetching cover letters:", error);
+    return [];
+  }
 }
 
 /**
  * Get a single cover letter by ID
  */
 export async function getCoverLetter(id) {
-  const { userId } = await auth();
-  if (!userId) throw new Error("Unauthorized");
+  try {
+    const { userId } = await auth();
+    if (!userId) return null;
 
-  const user = await db.user.findUnique({
-    where: { clerkUserId: userId },
-  });
-  if (!user) throw new Error("User not found");
+    const user = await db.user.findUnique({ where: { clerkUserId: userId } });
+    if (!user) return null;
 
-  return await db.coverLetter.findUnique({
-    where: {
-      id,
-      userId: user.id,
-    },
-  });
+    return await db.coverLetter.findUnique({
+      where: { id, userId: user.id },
+    });
+  } catch (error) {
+    console.error("Error fetching cover letter:", error);
+    return null;
+  }
 }
 
 /**
  * Delete a cover letter by ID
  */
 export async function deleteCoverLetter(id) {
-  const { userId } = await auth();
-  if (!userId) throw new Error("Unauthorized");
+  try {
+    const { userId } = await auth();
+    if (!userId) return null;
 
-  const user = await db.user.findUnique({
-    where: { clerkUserId: userId },
-  });
-  if (!user) throw new Error("User not found");
+    const user = await db.user.findUnique({ where: { clerkUserId: userId } });
+    if (!user) return null;
 
-  return await db.coverLetter.delete({
-    where: {
-      id,
-      userId: user.id,
-    },
-  });
+    return await db.coverLetter.delete({
+      where: { id, userId: user.id },
+    });
+  } catch (error) {
+    console.error("Error deleting cover letter:", error);
+    return null;
+  }
 }
