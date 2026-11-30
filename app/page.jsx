@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FileText, PenLine, ShieldAlert, ScrollText, GitBranch, ClipboardList } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import HeroSection from "@/components/hero";
 
 const features = [
   { icon: FileText, title: "Resume Builder", desc: "Fill a simple form and download a clean PDF resume.", soon: false },

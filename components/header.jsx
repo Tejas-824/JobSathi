@@ -1,18 +1,15 @@
-import React from "react";
-import { Button } from "./ui/button";
+import Link from "next/link";
 import {
-  PenBox,
-  LayoutDashboard,
+  Menu,
   FileText,
-  ChevronDown,
-  StarsIcon,
+  PenLine,
   ShieldAlert,
   ScrollText,
   GitBranch,
   ClipboardList,
 } from "lucide-react";
-import Link from "next/link";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,119 +18,70 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { checkUser } from "@/lib/checkUser";
 
+const links = [
+  { href: "/scam-checker", label: "Scam Checker", icon: ShieldAlert },
+  { href: "/offer-explainer", label: "Offer Explainer", icon: ScrollText },
+  { href: "/github-reviewer", label: "GitHub Review", icon: GitBranch },
+  { href: "/resume", label: "Resume", icon: FileText },
+  { href: "/ai-cover-letter", label: "Cover Letter", icon: PenLine },
+  { href: "/tracker", label: "Tracker", icon: ClipboardList },
+];
+
 export default async function Header() {
   await checkUser();
 
   return (
-    <header className="fixed top-0 w-full border-b bg-background/80 backdrop-blur-md z-50 supports-[backdrop-filter]:bg-background/60">
-      <nav className="container mx-auto px-4 h-16 flex items-center justify-between">
-        {/* Logo */}
-   <Link href="/" className="text-2xl font-bold gradient-title">
-  JobSathi
-</Link>
+    <header className="fixed top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
+        <Link href="/" className="text-xl font-extrabold tracking-tight">
+          Job<span className="text-primary">Sathi</span>
+        </Link>
 
-        {/* Action Buttons */}
-         <div className="flex items-center space-x-2 md:space-x-4">
-          
+        <SignedIn>
+          <div className="hidden items-center gap-1 lg:flex">
+            {links.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
+        </SignedIn>
+
+        <div className="flex items-center gap-2">
           <SignedIn>
-            {/* Dashboard Button */}
-            <Link href="/dashboard" className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                className="hidden md:inline-flex items-center gap-2 border-gray-300 text-gray-800 hover:border-blue-500 hover:text-blue-600 transition-colors duration-200"
-              >
-                <LayoutDashboard className="h-4 w-4" />
-                Dashboard
-              </Button>
-              <Button
-                variant="ghost"
-                className="md:hidden w-10 h-10 p-0 text-gray-800 hover:text-blue-600 transition-colors duration-200"
-              >
-                <LayoutDashboard className="h-4 w-4" />
-              </Button>
-            </Link>
-
-            {/* Growth Tools Dropdown */}
-            <div className="relative">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button className="flex items-center gap-2 border border-gray-300 text-gray-800 hover:border-blue-500 hover:text-blue-600 transition-all duration-200">
-                    <StarsIcon className="h-4 w-4" />
-                    <span className="hidden md:block">Growth Tools</span>
-                    <ChevronDown className="h-4 w-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-
-                <DropdownMenuContent
-                  align="end"
-                  className="w-48 bg-white border border-gray-200 shadow-lg rounded-md"
-                >
-                  <DropdownMenuItem asChild>
-                    <Link href="/resume" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
-                      <FileText className="h-4 w-4" />
-                      Resume Lab
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="icon" className="lg:hidden" aria-label="Open menu">
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                {links.map(({ href, label, icon: Icon }) => (
+                  <DropdownMenuItem key={href} asChild>
+                    <Link href={href} className="flex items-center gap-2">
+                      <Icon className="h-4 w-4" />
+                      {label}
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link href="/ai-cover-letter" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
-                      <PenBox className="h-4 w-4" />
-                      Cover Letter
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-  <Link href="/scam-checker" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
-    <ShieldAlert className="h-4 w-4" />
-    Scam Checker
-  </Link>
-</DropdownMenuItem>
-<DropdownMenuItem asChild>
-  <Link href="/offer-explainer" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
-    <ScrollText className="h-4 w-4" />
-    Offer Explainer
-  </Link>
-</DropdownMenuItem>
-<DropdownMenuItem asChild>
-  <Link href="/github-reviewer" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
-    <GitBranch className="h-4 w-4" />
-    GitHub Reviewer
-  </Link>
-</DropdownMenuItem>
-<DropdownMenuItem asChild>
-  <Link href="/tracker" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
-    <ClipboardList className="h-4 w-4" />
-    Application Tracker
-  </Link>
-</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
-          </SignedIn>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
 
-          {/* Sign In Button */}
-           <SignedOut>
-            <SignInButton>
-              <Button
-                variant="outline"
-                className="border-gray-300 text-gray-800 hover:border-blue-500 hover:text-blue-600 transition-colors duration-200"
-              >
-                Sign In
-              </Button>
-            </SignInButton>
-          </SignedOut>
-
-          {/* User Avatar */}
-           <SignedIn>
             <UserButton
-              appearance={{
-                elements: {
-                  avatarBox: "w-10 h-10 rounded-full border border-gray-200",
-                  userButtonPopoverCard: "shadow-xl",
-                  userPreviewMainIdentifier: "font-semibold",
-                },
-              }}
+              appearance={{ elements: { avatarBox: "h-9 w-9" } }}
               fallbackRedirectUrl="/"
             />
           </SignedIn>
+
+          <SignedOut>
+            <SignInButton>
+              <Button>Sign in</Button>
+            </SignInButton>
+          </SignedOut>
         </div>
       </nav>
     </header>
