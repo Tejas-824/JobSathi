@@ -7,7 +7,8 @@ const tools = [
   { href: "/resume", title: "Resume Builder", desc: "Build a clean resume and download it as PDF." },
   { href: "/ai-cover-letter", title: "Cover Letter", desc: "Write a cover letter for any job in seconds." },
   { href: "/scam-checker", title: "Job Scam Checker", desc: "Paste a job message and see the red flags." },
-{ href: "/offer-explainer", title: "Offer Letter Explainer", desc: "Understand your offer in simple words." },
+  { href: "/offer-explainer", title: "Offer Letter Explainer", desc: "Understand your offer in simple words." },
+  { href: "/github-reviewer", title: "GitHub Profile Reviewer", desc: "See your GitHub like a recruiter does." },
 ];
 
 export default async function DashboardPage() {

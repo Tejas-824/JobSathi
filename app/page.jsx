@@ -9,6 +9,7 @@ const features = [
   { icon: PenLine, title: "Cover Letter", desc: "Paste a job description and get a ready letter.", soon: false },
   { icon: ShieldAlert, title: "Job Scam Checker", desc: "Paste a job message and see the red flags.", soon: true },
   { icon: ScrollText, title: "Offer Letter Explainer", desc: "Understand CTC, in-hand salary and bond in simple words.", soon: false },
+  { icon: GitBranch, title: "GitHub Profile Reviewer", desc: "Get a recruiter-view score for your GitHub.", soon: false },
 ];
 
 const steps = [

@@ -8,6 +8,7 @@ import {
   StarsIcon,
   ShieldAlert,
   ScrollText,
+  GitBranch,
 } from "lucide-react";
 import Link from "next/link";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
@@ -88,6 +89,12 @@ export default async function Header() {
   <Link href="/offer-explainer" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
     <ScrollText className="h-4 w-4" />
     Offer Explainer
+  </Link>
+</DropdownMenuItem>
+<DropdownMenuItem asChild>
+  <Link href="/github-reviewer" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
+    <GitBranch className="h-4 w-4" />
+    GitHub Reviewer
   </Link>
 </DropdownMenuItem>
                 </DropdownMenuContent>
