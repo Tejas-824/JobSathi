@@ -45,8 +45,7 @@ ${parsed.data.text}
 </offer>`;
 
   try {
-    const result = await getModel().generateContent(prompt);
-    const d = parseJSON(result.response.text());
+    const d = parseJSON(await generate(prompt));
     const s = (v) => String(v || "Not mentioned");
 
     return {

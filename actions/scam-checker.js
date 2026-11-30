@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { auth } from "@clerk/nextjs/server";
-import { getModel, parseJSON } from "@/lib/gemini";
+import { generate, parseJSON } from "@/lib/gemini";
 import { checkRateLimit } from "@/lib/rate-limit";
 
 const schema = z.object({
@@ -40,8 +40,7 @@ ${parsed.data.message}
 </message>`;
 
   try {
-    const result = await getModel().generateContent(prompt);
-    const data = parseJSON(result.response.text());
+    const data = parseJSON(await generate(prompt));
 
     const score = Math.min(100, Math.max(0, Number(data.score) || 0));
     const riskLevel = ["Low", "Medium", "High"].includes(data.riskLevel) ? data.riskLevel : "Medium";

@@ -51,8 +51,7 @@ Guidelines:
 
   let content;
   try {
-    const result = await getModel().generateContent(prompt);
-    content = result.response.text().trim();
+    content = (await generate(prompt)).trim();
   } catch (error) {
     console.error("Cover letter AI failed:", error.message);
     throw new Error("Could not generate the letter. Please try again.");
