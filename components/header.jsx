@@ -6,7 +6,8 @@ import {
   FileText,
   ChevronDown,
   StarsIcon,
-  ShieldAlert
+  ShieldAlert,
+  ScrollText,
 } from "lucide-react";
 import Link from "next/link";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
@@ -81,6 +82,12 @@ export default async function Header() {
   <Link href="/scam-checker" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
     <ShieldAlert className="h-4 w-4" />
     Scam Checker
+  </Link>
+</DropdownMenuItem>
+<DropdownMenuItem asChild>
+  <Link href="/offer-explainer" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
+    <ScrollText className="h-4 w-4" />
+    Offer Explainer
   </Link>
 </DropdownMenuItem>
                 </DropdownMenuContent>
