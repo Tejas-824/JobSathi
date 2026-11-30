@@ -37,7 +37,7 @@ export async function reviewGithub(input) {
   if (!parsed.success) throw new Error(parsed.error.issues[0].message);
   const username = parsed.data.username;
 
-  checkRateLimit(`github:${userId}`, 8);
+ await checkRateLimit(`github:${userId}`, 8);
 
   const user = await gh(`/users/${username}`);
   if (!user) throw new Error("GitHub user not found");

@@ -18,7 +18,7 @@ export async function explainOffer(input) {
   const parsed = schema.safeParse(input);
   if (!parsed.success) throw new Error(parsed.error.issues[0].message);
 
-  checkRateLimit(`offer:${userId}`, 5);
+ await checkRateLimit(`offer:${userId}`, 5);
 
   const prompt = `
 You explain job offer letters to freshers in India in very simple English.

@@ -16,7 +16,7 @@ export async function checkJobScam(input) {
   const parsed = schema.safeParse(input);
   if (!parsed.success) throw new Error(parsed.error.issues[0].message);
 
-  checkRateLimit(`scam:${userId}`);
+  await checkRateLimit(`scam:${userId}`);
 
   const prompt = `
 You are a job-scam detection assistant for freshers in India.

@@ -26,7 +26,7 @@ export async function generateCoverLetter(data) {
   const user = await db.user.findUnique({ where: { clerkUserId: userId } });
   if (!user) throw new Error("User not found");
 
-  checkRateLimit(`cover:${userId}`, 10);
+ await checkRateLimit(`cover:${userId}`, 10);
 
   const prompt = `
 Write a professional cover letter for a ${jobTitle} position at ${companyName}.

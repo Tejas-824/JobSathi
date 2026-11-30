@@ -71,7 +71,8 @@ export async function improveWithAI({ current, type }) {
     if (!current || current.length > 1500) {
     throw new Error("Description must be 1 to 1500 characters");
   }
-  checkRateLimit(`resume:${userId}`, 20);
+
+ await checkRateLimit(`resume:${userId}`, 20);
 
   const prompt = `
 As an expert resume writer, enhance the following ${type} description for a ${user.industry || "general"} professional. 
