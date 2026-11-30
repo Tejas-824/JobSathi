@@ -9,6 +9,7 @@ const tools = [
   { href: "/scam-checker", title: "Job Scam Checker", desc: "Paste a job message and see the red flags." },
   { href: "/offer-explainer", title: "Offer Letter Explainer", desc: "Understand your offer in simple words." },
   { href: "/github-reviewer", title: "GitHub Profile Reviewer", desc: "See your GitHub like a recruiter does." },
+  { href: "/tracker", title: "Application Tracker", desc: "Track every job you applied to." },
 ];
 
 export default async function DashboardPage() {

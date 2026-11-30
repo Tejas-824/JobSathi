@@ -9,6 +9,7 @@ import {
   ShieldAlert,
   ScrollText,
   GitBranch,
+  ClipboardList,
 } from "lucide-react";
 import Link from "next/link";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
@@ -95,6 +96,12 @@ export default async function Header() {
   <Link href="/github-reviewer" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
     <GitBranch className="h-4 w-4" />
     GitHub Reviewer
+  </Link>
+</DropdownMenuItem>
+<DropdownMenuItem asChild>
+  <Link href="/tracker" className="flex items-center gap-2 text-gray-800 hover:text-blue-600">
+    <ClipboardList className="h-4 w-4" />
+    Application Tracker
   </Link>
 </DropdownMenuItem>
                 </DropdownMenuContent>

@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { FileText, PenLine, ShieldAlert, ScrollText } from "lucide-react";
-import HeroSection from "@/components/hero";
+import { FileText, PenLine, ShieldAlert, ScrollText, GitBranch, ClipboardList } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -10,6 +9,7 @@ const features = [
   { icon: ShieldAlert, title: "Job Scam Checker", desc: "Paste a job message and see the red flags.", soon: true },
   { icon: ScrollText, title: "Offer Letter Explainer", desc: "Understand CTC, in-hand salary and bond in simple words.", soon: false },
   { icon: GitBranch, title: "GitHub Profile Reviewer", desc: "Get a recruiter-view score for your GitHub.", soon: false },
+  { icon: ClipboardList, title: "Application Tracker", desc: "Track applied, interview, offer and rejected jobs in one place.", soon: false },
 ];
 
 const steps = [

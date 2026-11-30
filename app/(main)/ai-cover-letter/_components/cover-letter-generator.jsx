@@ -98,6 +98,7 @@ export default function CoverLetterGenerator() {
                 id="jobDescription"
                 placeholder="Paste the job description here"
                 className="h-36"
+                maxLength={4000}
                 {...register("jobDescription")}
               />
               {errors.jobDescription && (
