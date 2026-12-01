@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { auth } from "@clerk/nextjs/server";
-import { getModel, parseJSON } from "@/lib/gemini";
+import { generate, parseJSON } from "@/lib/gemini";
 import { checkRateLimit } from "@/lib/rate-limit";
 
 const schema = z.object({

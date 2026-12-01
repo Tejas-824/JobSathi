@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
-import { getModel } from "@/lib/gemini";
+import { generate } from "@/lib/gemini";
 import { checkRateLimit } from "@/lib/rate-limit";
 
 const inputSchema = z.object({
