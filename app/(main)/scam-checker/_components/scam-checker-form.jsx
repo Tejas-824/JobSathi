@@ -29,6 +29,7 @@ function List({ title, items }) {
 export default function ScamCheckerForm() {
   const [message, setMessage] = useState("");
   const { loading, fn, data } = useFetch(checkJobScam);
+  const length = message.trim().length;
 
   return (
     <div className="space-y-6">
@@ -42,8 +43,12 @@ export default function ScamCheckerForm() {
             onChange={(e) => setMessage(e.target.value)}
           />
           <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground">{message.length}/3000</span>
-            <Button onClick={() => fn({ message })} disabled={loading || message.trim().length < 30}>
+            <span className="text-xs text-muted-foreground">
+              {length < 30
+                ? `Add at least ${30 - length} more characters`
+                : `${message.length}/3000`}
+            </span>
+            <Button onClick={() => fn({ message })} disabled={loading || length < 30}>
               {loading ? (<><Loader2 className="h-4 w-4 animate-spin" /> Checking...</>) : "Check this message"}
             </Button>
           </div>

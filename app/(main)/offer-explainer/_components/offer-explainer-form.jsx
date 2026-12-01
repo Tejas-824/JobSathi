@@ -33,7 +33,11 @@ export default function OfferExplainerForm() {
             onChange={(e) => setText(e.target.value)}
           />
           <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground">{text.length}/8000</span>
+            <span className="text-xs text-muted-foreground">
+  {text.trim().length < 100
+    ? `Add at least ${100 - text.trim().length} more characters`
+    : `${text.length}/8000`}
+</span>
             <Button onClick={() => fn({ text })} disabled={loading || text.trim().length < 100}>
               {loading ? (<><Loader2 className="h-4 w-4 animate-spin" /> Reading...</>) : "Explain my offer"}
             </Button>
